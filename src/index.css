@@ -979,9 +979,52 @@ h3 {
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .ticker-track {
+  .ticker-track,
+  .footer-ticker-track {
     animation: none
   }
+}
+
+/* Footer single-line scrolling problems strip above phone & WhatsApp */
+.f-contact-col {
+  min-width: 0;
+}
+
+.footer-ticker {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: .9rem;
+  border-top: 1px solid rgba(225, 183, 92, .55);
+  border-bottom: 1px solid rgba(225, 183, 92, .55);
+  background: linear-gradient(90deg, rgba(95, 16, 26, .95), rgba(104, 17, 25, .95));
+  color: #fff;
+  border-radius: .35rem;
+}
+
+.footer-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 1.35rem;
+  padding: .48rem 0;
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: ticker 34s linear infinite;
+}
+
+.footer-ticker:hover .footer-ticker-track,
+.footer-ticker:active .footer-ticker-track {
+  animation-play-state: paused;
+}
+
+.footer-ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.footer-ticker-track span::first-letter {
+  color: var(--gold);
 }
 
 /* Banner 1: Marriage Problem */

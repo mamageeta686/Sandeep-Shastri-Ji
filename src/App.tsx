@@ -224,6 +224,22 @@ const TICKER_ITEMS = [
   'Lost Love Back',
 ];
 
+const FOOTER_PROBLEM_ITEMS = [
+  'Love Life Samasya',
+  'Shadishuda Jeevan Samasya',
+  'Lost Love Back',
+  'Breakup Problem Solution',
+  'Love Marriage Specialist',
+  'Parents Approval',
+  'Inter-caste Marriage',
+  'Delay in Marriage',
+  'Stop Extra Affairs',
+  'Divorce Problem Solution',
+  'One Sided Love Problem',
+  'Family Disputes Solution',
+  'Relationship Trust Issues',
+];
+
 const CERTIFICATES = [
   {
     thumb: '/images/cert-1.webp',
@@ -1140,7 +1156,14 @@ export default function App() {
                 </li>
               </ul>
             </div>
-            <div>
+            <div className="f-contact-col">
+              <div className="footer-ticker" aria-label="Astrology problems we help resolve">
+                <div className="footer-ticker-track">
+                  {FOOTER_PROBLEM_ITEMS.concat(FOOTER_PROBLEM_ITEMS).map((item, i) => (
+                    <span key={i}>&#9679; {item}</span>
+                  ))}
+                </div>
+              </div>
               <h3>Get in Touch</h3>
               <a href={PHONE_TEL} className="f-contact">
                 <svg className="icon gold" aria-hidden="true">
