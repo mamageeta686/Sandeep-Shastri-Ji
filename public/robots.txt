@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sandeep-shastri-ji.ai.studio/sitemap.xml
