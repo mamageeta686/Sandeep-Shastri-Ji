@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const PHONE_RAW = '917229825107';
 const PHONE_TEL = `tel:+${PHONE_RAW}`;
@@ -7,22 +7,18 @@ const PHONE_DISPLAY_SPACED = '+91-7229825107';
 const PHONE_DISPLAY_COMPACT = '+91-7229825107';
 const PHONE_DISPLAY_PLAIN = '+91-7229825107';
 const GENERAL_WA_TEXT = "Namaste, I'd like to know more about your astrology services.";
-const GENERAL_WA_URL = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(GENERAL_WA_TEXT)}`;
+const GENERAL_WA_WEB_URL = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(GENERAL_WA_TEXT)}`;
+const GENERAL_WA_APP_URL = `whatsapp://send?phone=${PHONE_RAW}&text=${encodeURIComponent(GENERAL_WA_TEXT)}`;
 
 function getServiceWaText(name: string) {
   return `Namaste, I'd like to know more about ${name}.`;
 }
 
-function getServiceWaUrl(name: string) {
-  return `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(getServiceWaText(name))}`;
-}
-
-function openWhatsAppDirect(e: MouseEvent<HTMLAnchorElement>, message: string) {
-  if (typeof navigator === 'undefined') return;
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (!isMobile) return;
-  e.preventDefault();
-  window.location.href = `whatsapp://send?phone=${PHONE_RAW}&text=${encodeURIComponent(message)}`;
+function getServiceWaUrl(name: string, useNativeApp: boolean) {
+  const encoded = encodeURIComponent(getServiceWaText(name));
+  return useNativeApp
+    ? `whatsapp://send?phone=${PHONE_RAW}&text=${encoded}`
+    : `https://wa.me/${PHONE_RAW}?text=${encoded}`;
 }
 
 const BANNER_SLIDES = [
@@ -320,6 +316,13 @@ export default function App() {
   const [activeCert, setActiveCert] = useState<(typeof CERTIFICATES)[number] | null>(null);
   const currentYear = new Date().getFullYear();
 
+  const isMobile = useMemo(
+    () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent),
+    []
+  );
+  const generalWaUrl = isMobile ? GENERAL_WA_APP_URL : GENERAL_WA_WEB_URL;
+  const waLinkProps = isMobile ? {} : { target: '_blank', rel: 'noopener noreferrer' };
+
   useEffect(() => {
     const pageUrl = window.location.origin + window.location.pathname;
     const shareImg = `${window.location.origin}/images/og-share.jpg`;
@@ -450,7 +453,7 @@ export default function App() {
                 </span>
                 <span>{PHONE_DISPLAY_DASH}</span>
               </a>
-              <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="astro-contact-pill">
+              <a href={generalWaUrl} {...waLinkProps} className="astro-contact-pill">
                 <span className="pill-ico">
                   <svg className="icon" aria-hidden="true">
                     <use href="#i-message-circle" />
@@ -585,7 +588,7 @@ export default function App() {
 
               <div className="astro-cta-block">
                 <p className="astro-avail">Talk to Expert - Available 24x7</p>
-                <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="astro-big-wa">
+                <a href={generalWaUrl} {...waLinkProps} className="astro-big-wa">
                   <span className="wa-circle">
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-message-circle" />
@@ -711,7 +714,7 @@ export default function App() {
                   </svg>{' '}
                   Call Now
                 </a>
-                <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="btn btn-wa btn-lg">
+                <a href={generalWaUrl} {...waLinkProps} className="btn btn-wa btn-lg">
                   <svg className="icon" aria-hidden="true">
                     <use href="#i-message-circle" />
                   </svg>{' '}
@@ -772,7 +775,7 @@ export default function App() {
                   Available Now for Private 1-on-1 Session
                 </p>
               </div>
-              <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="cc-btn cc-btn-wa">
+              <a href={generalWaUrl} {...waLinkProps} className="cc-btn cc-btn-wa">
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-message-circle" />
                 </svg>{' '}
@@ -843,7 +846,7 @@ export default function App() {
                 </svg>{' '}
                 Call Now
               </a>
-              <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="btn btn-wa">
+              <a href={generalWaUrl} {...waLinkProps} className="btn btn-wa">
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-message-circle" />
                 </svg>{' '}
@@ -916,10 +919,8 @@ export default function App() {
                         <span>Call</span>
                       </a>
                       <a
-                        href={getServiceWaUrl(service.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => openWhatsAppDirect(e, getServiceWaText(service.title))}
+                        href={getServiceWaUrl(service.title, isMobile)}
+                        {...waLinkProps}
                         className="sa-btn"
                         aria-label={`WhatsApp for ${service.title}`}
                       >
@@ -961,7 +962,7 @@ export default function App() {
                 </svg>{' '}
                 Call Now: {PHONE_DISPLAY_PLAIN}
               </a>
-              <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="btn btn-wa btn-lg">
+              <a href={generalWaUrl} {...waLinkProps} className="btn btn-wa btn-lg">
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-message-circle" />
                 </svg>{' '}
@@ -1039,7 +1040,7 @@ export default function App() {
                 </svg>{' '}
                 Call Now
               </a>
-              <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="btn btn-wa">
+              <a href={generalWaUrl} {...waLinkProps} className="btn btn-wa">
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-message-circle" />
                 </svg>{' '}
@@ -1185,7 +1186,7 @@ export default function App() {
                 </svg>{' '}
                 {PHONE_DISPLAY_SPACED}
               </a>
-              <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="f-contact">
+              <a href={generalWaUrl} {...waLinkProps} className="f-contact">
                 <svg className="icon gold" aria-hidden="true">
                   <use href="#i-message-circle" />
                 </svg>{' '}
@@ -1210,7 +1211,7 @@ export default function App() {
             </svg>{' '}
             Call Now
           </a>
-          <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} className="wa">
+          <a href={generalWaUrl} {...waLinkProps} className="wa">
             <svg className="icon" aria-hidden="true">
               <use href="#i-message-circle" />
             </svg>{' '}
@@ -1219,7 +1220,7 @@ export default function App() {
         </div>
 
         <div className="float-btns">
-          <a href={GENERAL_WA_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => openWhatsAppDirect(e, GENERAL_WA_TEXT)} aria-label="WhatsApp" className="wa">
+          <a href={generalWaUrl} {...waLinkProps} aria-label="WhatsApp" className="wa">
             <svg className="icon" aria-hidden="true">
               <use href="#i-message-circle" />
             </svg>

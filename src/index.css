@@ -2390,7 +2390,8 @@ body {
 }
 
 /* WhatsApp = green */
-.sa-btn[href*="wa.me"] {
+.sa-btn[href*="wa.me"],
+.sa-btn[href^="whatsapp://"] {
   background: #20a04e;
   border-color: #20a04e;
 }
