@@ -467,7 +467,7 @@ export default function App() {
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-shield-check" />
                 </svg>
-                <span>4 times Gold medalist Astrologer</span>
+                <span>Experienced Vedic Astrologer &amp; Consultant</span>
               </div>
             </div>
           </div>
@@ -489,13 +489,10 @@ export default function App() {
                 <div className="astro-info">
                   <div className="astro-kicker-row">
                     <span className="astro-kicker">Experienced Vedic Astrologer</span>
-                    <span className="astro-stars" aria-label="5 stars">
-                      &#9733;&#9733;&#9733;&#9733;&#9733;
-                    </span>
                   </div>
                   <h1 className="astro-name">Sandeep Shastri Ji</h1>
                   <div className="astro-promise-pill">Trusted Guidance &amp; Confidential Support</div>
-                  <p className="astro-spec">Love and Relationship Problem Solution Specialist</p>
+                  <p className="astro-spec">Personal, Career &amp; Relationship Guidance</p>
                 </div>
               </div>
 
