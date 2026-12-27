@@ -67,8 +67,8 @@ const SERVICES = [
     height: 346,
     title: 'Lost Love Back Specialist',
     description:
-      "Lost your love? Our specialist knows what it takes to overcome this problem. Tested methods help you win your partner's heart again.",
-    bullets: ['Reconnect with your partner', 'Heal emotional distance', 'Proven methods'],
+      "Lost your love? Our specialist offers compassionate Vedic guidance to help you navigate emotional distance and rebuild harmony.",
+    bullets: ['Reconnect with your partner', 'Heal emotional distance', 'Traditional Vedic guidance'],
   },
   {
     image: '/images/service-4.webp',
@@ -103,7 +103,7 @@ const SERVICES = [
     height: 346,
     title: 'Delay in Marriage',
     description:
-      'When marriage is delayed due to unexpected factors, effective astrology remedies help bring the right proposal at the right time.',
+      'When marriage is delayed due to unexpected factors, traditional astrology remedies help bring clarity and positive direction.',
     bullets: ['Manglik dosha', 'Right match timing', 'Vivah badha remedies'],
   },
   {
@@ -194,7 +194,7 @@ const TESTIMONIALS = [
 
 const FAQS = [
   {
-    q: '1. Is my consultation and personal information kept 100% confidential?',
+    q: '1. Is my consultation and personal information kept confidential?',
     a: 'Yes. Your name, birth details and problems are never shared with anyone. Every call and WhatsApp chat stays completely private.',
     defaultOpen: true,
   },
@@ -225,12 +225,12 @@ const FAQS = [
 ];
 
 const TICKER_ITEMS = [
-  'Love Problem Solved',
-  'Marriage Issues Fixed',
-  'Breakup To Patchup',
-  'Family Peace Guaranteed',
-  'Stop Extra Affairs',
-  'Lost Love Back',
+  'Love Problem Guidance',
+  'Marriage Issues Support',
+  'Breakup To Patchup Guidance',
+  'Family Harmony Guidance',
+  'Relationship Counseling',
+  'Lost Love Guidance',
 ];
 
 const FOOTER_PROBLEM_ITEMS = [
@@ -404,7 +404,7 @@ export default function App() {
               <svg className="icon gold" aria-hidden="true">
                 <use href="#i-shield-check" />
               </svg>{' '}
-              100% Privacy &amp; Confidential
+              Private &amp; Confidential
             </span>
             <span className="flex-c hide-xs">
               <svg className="icon gold" aria-hidden="true">
@@ -475,15 +475,26 @@ export default function App() {
           <div className="astro-main-card">
             <div className="container astro-main-in">
               <div className="astro-profile-row">
+                <div className="astro-photo-wrap">
+                  <img
+                    src="/images/ganesha-hero.webp"
+                    alt="Lord Ganesha blessing — Sandeep Shastri Ji DivineAstrology"
+                    width={420}
+                    height={420}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                  />
+                </div>
                 <div className="astro-info">
                   <div className="astro-kicker-row">
-                    <span className="astro-kicker">World Famous Astrologer</span>
+                    <span className="astro-kicker">Experienced Vedic Astrologer</span>
                     <span className="astro-stars" aria-label="5 stars">
                       &#9733;&#9733;&#9733;&#9733;&#9733;
                     </span>
                   </div>
                   <h1 className="astro-name">Sandeep Shastri Ji</h1>
-                  <div className="astro-promise-pill">No Risk, Only Results! Satisfaction Promise</div>
+                  <div className="astro-promise-pill">Trusted Guidance &amp; Confidential Support</div>
                   <p className="astro-spec">Love and Relationship Problem Solution Specialist</p>
                 </div>
               </div>
@@ -570,12 +581,12 @@ export default function App() {
 
               <div className="astro-feature-boxes">
                 <div className="astro-fbox">
-                  100% Private
+                  Private &amp;
                   <br />
-                  And Secure
+                  Confidential
                 </div>
                 <div className="astro-fbox">
-                  Instant Guidance
+                  Personal Guidance
                   <br />
                   Available
                 </div>
@@ -601,7 +612,7 @@ export default function App() {
           </div>
         </section>
 
-        <div className="ticker" aria-label="Our promises">
+        <div className="ticker" aria-label="Our astrology services">
           <div className="ticker-track">
             {TICKER_ITEMS.concat(TICKER_ITEMS).map((item, i) => (
               <span key={i}>&#9679; {item}</span>
@@ -677,7 +688,7 @@ export default function App() {
               <p className="reclaim-certs-hint">Tap any certificate to view full size</p>
             </div>
             <span className="reclaim-badge">
-              &#11088; 100% CONFIDENTIAL &amp; GUARANTEED SPIRITUAL REMEDIES &#11088;
+              &#11088; PRIVATE &amp; CONFIDENTIAL VEDIC SPIRITUAL GUIDANCE &#11088;
             </span>
             <h2 className="reclaim-title">
               <mark className="ink">Reclaim Your Lost Love</mark> &amp; Restore Harmony in Life
@@ -705,7 +716,7 @@ export default function App() {
                 End All Your Life Problems with <span className="gold-text">Vedic Astrology</span>
               </h2>
               <p className="lead">
-                Ex love back, marital disputes, delay in marriage, family problems — get one call solutions with private, personal guidance.
+                Ex love back, marital disputes, delay in marriage, family problems — get private, personal guidance through Vedic astrology.
               </p>
               <div className="btn-row">
                 <a href={PHONE_TEL} className="btn btn-gold btn-lg">
@@ -731,8 +742,8 @@ export default function App() {
                   <div className="stat-l">Years of Experience</div>
                 </div>
                 <div className="stat">
-                  <div className="stat-v">100%</div>
-                  <div className="stat-l">Privacy Guaranteed</div>
+                  <div className="stat-v">Private</div>
+                  <div className="stat-l">Confidential Sessions</div>
                 </div>
                 <div className="stat">
                   <div className="stat-v">45k+</div>
@@ -762,7 +773,7 @@ export default function App() {
                   </g>
                 </svg>
               </span>
-              <span className="cc-pill">Instant Direct Consultation</span>
+              <span className="cc-pill">Direct Astrology Consultation</span>
               <h3 className="cc-name">Astro Pandit Sandeep Shastri Ji</h3>
               <p className="cc-role">Renowned Vedic Astrologer &amp; Love Marriage Specialist</p>
               <div className="cc-help">
@@ -791,7 +802,7 @@ export default function App() {
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-shield-check" />
                 </svg>{' '}
-                Your identity and personal details remain 100% private.
+                Your identity and personal details are kept strictly confidential.
               </p>
             </div>
           </div>
@@ -808,7 +819,7 @@ export default function App() {
             <p className="kicker">Welcome to DivineAstrology</p>
             <h2 className="h2">Guidance That Brings Love &amp; Peace Back</h2>
             <p className="para">
-              DivineAstrology is a trusted name in Vedic astrology with over 25 years of experience. We have helped thousands of people resolve love, marriage, family and relationship problems with simple, safe and effective remedies.
+              DivineAstrology is a trusted name in Vedic astrology with over 25 years of experience. We have guided thousands of people on love, marriage, family and relationship concerns with simple, safe and traditional remedies.
             </p>
             <p className="para" style={{ marginTop: '1rem' }}>
               Every consultation is personal and completely confidential. Just call once — your problem is our responsibility.
@@ -993,7 +1004,7 @@ export default function App() {
                     <use href="#i-shield-check" />
                   </svg>
                 </span>
-                <h3>100% Confidential</h3>
+                <h3>Strictly Confidential</h3>
                 <p>Your details and problems stay completely private.</p>
               </div>
               <div className="why-card">
@@ -1021,7 +1032,7 @@ export default function App() {
                   </svg>
                 </span>
                 <h3>25+ Years Experience</h3>
-                <p>Thousands of solved cases across India and abroad.</p>
+                <p>Thousands of consultations across India and abroad.</p>
               </div>
             </div>
           </div>
@@ -1196,7 +1207,7 @@ export default function App() {
           </div>
           <div className="f-bottom">
             <p className="disc">
-              <strong>Disclaimer:</strong> Results may vary; guidance only.
+              <strong>Disclaimer:</strong> Astrology consultations and Vedic remedies are provided for spiritual guidance and informational purposes only. Individual results may vary from person to person.
             </p>
             <p style={{ marginTop: '.75rem' }}>
               © <span id="year">{currentYear}</span> DivineAstrology. All rights reserved.
