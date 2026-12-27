@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+declare global {
+  interface Window {
+    snaptr?: (...args: unknown[]) => void;
+  }
+}
+
 const PHONE_RAW = '917229825107';
 const PHONE_TEL = `tel:+${PHONE_RAW}`;
 const PHONE_DISPLAY_DASH = '+91-7229825107';
@@ -349,6 +355,44 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeCert]);
+
+  useEffect(() => {
+    const trackSnapLead = () => {
+      if (typeof window.snaptr === 'function') {
+        try {
+          window.snaptr('track', 'SIGN_UP');
+        } catch {
+          // Ignore errors if pixel script is blocked
+        }
+      }
+    };
+
+    const onDocumentClick = (e: MouseEvent) => {
+      const target = e.target as Element | null;
+      const link = target?.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (
+        href.startsWith('tel:') ||
+        href.startsWith('whatsapp://') ||
+        href.includes('wa.me/') ||
+        href.includes('api.whatsapp.com/')
+      ) {
+        trackSnapLead();
+      }
+    };
+
+    const onDocumentSubmit = () => {
+      trackSnapLead();
+    };
+
+    document.addEventListener('click', onDocumentClick, { capture: true });
+    document.addEventListener('submit', onDocumentSubmit, { capture: true });
+    return () => {
+      document.removeEventListener('click', onDocumentClick, { capture: true });
+      document.removeEventListener('submit', onDocumentSubmit, { capture: true });
+    };
+  }, []);
 
   return (
     <>
